@@ -13,5 +13,6 @@
     ./tumbler.nix
     # ./mihomo.nix
     ./k3s.nix
+    ./rex.nix
   ];
 }

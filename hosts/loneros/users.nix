@@ -156,6 +156,7 @@ in
       duolingo-desktop
       piliplus
       magpie
+      rhine-music-database # Music
     ]);
 
   programs = {

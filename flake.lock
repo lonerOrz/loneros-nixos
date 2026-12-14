@@ -1286,11 +1286,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797145468,
-        "narHash": "sha256-CvHiLlJ0pxwXrSZxuKW+XOPtam0GTs2SalhCT1Y/O28=",
+        "lastModified": 1797198167,
+        "narHash": "sha256-VSDrJLiPwGkpx1FwA6mBVoIFb0QRbZa0vHAScoqVkz4=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "4b436cd395f22be7bd0b7fdd6baeb83aba8c11ca",
+        "rev": "c92b3ff7655252ef99f38cc39a2a6fffbbbc135d",
         "type": "github"
       },
       "original": {
@@ -1398,6 +1398,23 @@
         "type": "github"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796935506,
+        "narHash": "sha256-M6RANj+VTNUV5P/5BIFDahdx171w+xE950YdiRdEGyg=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.3.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "aagl": "aagl",
@@ -1421,6 +1438,7 @@
         "nvf": "nvf",
         "preservation": "preservation",
         "quadlet-nix": "quadlet-nix",
+        "rex": "rex",
         "silentSDDM": "silentSDDM",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
