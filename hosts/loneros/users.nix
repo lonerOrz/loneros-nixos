@@ -107,7 +107,7 @@ in
 
       # TUI
       btop # 系统资源监控
-      nvtopPackages.full # GPU 监控
+      nvtop # GPU 监控
       cava # 音频可视化
       yazi # 文件管理器
       evil-helix_git # Helix + Vim 键位

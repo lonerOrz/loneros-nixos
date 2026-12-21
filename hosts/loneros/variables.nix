@@ -17,6 +17,6 @@
   autoGarbage = false; # nh autoUpgrade
 
   # Boot
-  lto = false;
+  lto = true;
   native = true;
 }
