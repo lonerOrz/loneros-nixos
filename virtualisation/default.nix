@@ -10,6 +10,9 @@ in
     dir = ./.;
     exclude = [
       "docker"
+      "incus"
+      "virt-manager"
+      "virtualbox"
     ];
   };
 }

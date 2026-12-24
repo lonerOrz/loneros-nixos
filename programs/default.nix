@@ -12,15 +12,13 @@ in
       "anime-game-launcher"
       "clash"
       "fabric"
-      "hcml"
+      "hmcl"
       "neomutt"
       "nvf"
       "radicle"
       "spicetify"
       "steam"
       "tmux"
-      "virtualbox"
-      "virt-manager"
       "vxwm"
     ];
   };
