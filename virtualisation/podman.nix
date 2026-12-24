@@ -17,6 +17,10 @@
         virtualisation = {
           containers = {
             enable = true;
+            containersConf.settings.engine = {
+              # "storage" selects graphroot/tmp on disk; default /var/tmp is root tmpfs.
+              image_copy_tmp_dir = "storage";
+            };
             registries.settings = {
               # Configure Docker Hub mirrors for China
               registry = [

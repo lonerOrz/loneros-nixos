@@ -4,10 +4,6 @@
   ...
 }:
 {
-  boot.kernelParams = [ "intel_pstate=active" ];
-  # - `intel_pstate=active`：启用 Intel P-State 驱动，并设置为 `active` 模式
-  # - 该模式通常适用于 Intel CPU，可提高性能和功耗管理效率
-
   services = {
     # auto-cpufreq.enable = true; # - 自动优化 CPU 频率和电源管理
     thermald.enable = true; # - Intel 官方的温控服务，可防止 CPU 过热
@@ -42,10 +38,18 @@
   zramSwap = {
     enable = true; # 启用 ZRAM 交换空间（在内存中创建压缩 swap）
     priority = 100; # 设置 ZRAM swap 优先级（高于物理 swap）
-    memoryPercent = 30; # 使用总内存的 30% 作为 ZRAM 交换空间
+    memoryPercent = 100; # 使用总内存的 100% 作为 ZRAM 交换空间
     swapDevices = 1; # 仅创建一个 ZRAM 交换设备
     algorithm = "zstd"; # 使用 `zstd` 压缩算法（高压缩比 & 低 CPU 负担）
   };
+
+  boot.kernelParams = [
+    # - `intel_pstate=active`：启用 Intel P-State 驱动，并设置为 `active` 模式
+    # - 该模式通常适用于 Intel CPU，可提高性能和功耗管理效率
+    "intel_pstate=active"
+    # 开启了 zramswap，避免 zswap 重复压缩
+    "zswap.enabled=0"
+  ];
 
   # 可选值：none（极致性能）、kyber（NVMe 推荐）、mq-deadline（通用）、bfq（公平优先）
   hardware.block.scheduler = {

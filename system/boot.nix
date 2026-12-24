@@ -141,6 +141,9 @@ in
       tmpfsSize = "30%";
     };
 
+    # Root and /dev/shm each default to 50% RAM; keep their sum below RAM.
+    devShmSize = "4G";
+
     # Appimage Support
     binfmt.registrations.appimage = {
       wrapInterpreterInShell = false;
