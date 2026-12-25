@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   options,
@@ -102,6 +103,13 @@
 
       wsl.docker-desktop.enable = true;
       wsl.useWindowsDriver = true;
+    }
+    ++ lib.optional (options ? preservation) {
+      preservation = lib.mkIf (config.preservation.enable or false) {
+        preserveAt."/persist".directories = [
+          "/var/lib/containers" # Podman 系统级镜像、容器与存储卷
+        ];
+      };
     }
   );
 }

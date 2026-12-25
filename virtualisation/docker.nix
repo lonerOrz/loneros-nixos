@@ -80,5 +80,12 @@ in
       wsl.docker-desktop.enable = true;
       wsl.useWindowsDriver = true;
     }
+    ++ lib.optional (options ? preservation) {
+      preservation = lib.mkIf (config.preservation.enable or false) {
+        preserveAt."/persist".directories = [
+          "/var/lib/docker" # Docker 镜像、容器与数据卷
+        ];
+      };
+    }
   );
 }

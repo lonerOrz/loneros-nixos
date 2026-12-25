@@ -13,7 +13,7 @@ in
     package = pkgs.ollama-cuda;
     loadModels = [ "qwen3:8b-q4_K_M" ];
     syncModels = true;
-    models = "/var/lib/ollama/models";
+    modelsDir = "/var/lib/ollama/models";
     environmentVariables = {
       OLLAMA_NUM_PARALLEL = "1";
       OLLAMA_MAX_LOADED_MODELS = "1";

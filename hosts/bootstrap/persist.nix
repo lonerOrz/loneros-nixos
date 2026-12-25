@@ -20,47 +20,25 @@
 
     preserveAt."/persist" = {
       directories = [
-        "/etc/NetworkManager/system-connections"
-        "/etc/nix/inputs"
-        # "/etc/agenix" # age 密钥
+        "/etc/nix/inputs" # nix flake 输入源的持久化目录
 
         # 系统核心状态
-        "/var/lib/nixos"
-        "/var/lib/systemd"
+        "/var/lib/nixos" # 用户和用户组数据库
+        "/var/lib/systemd" # systemd 状态
         {
-          directory = "/var/lib/private";
+          directory = "/var/lib/private"; # DynamicUser 服务的私有状态目录
           mode = "0700";
         }
-
-        # 容器
-        # "/var/lib/docker"
-        # "/var/lib/cni"
-        # "/var/lib/containers"
-
-        # flatpak
-        # "/var/lib/flatpak"
-
-        # 虚拟化
-        # "/var/lib/incus"
-        # "/var/lib/libvirt"
-        # "/var/lib/lxc"
-        # "/var/lib/lxd"
-        # "/var/lib/qemu"
-        # "/var/lib/waydroid"
-
-        # 网络
-        "/var/lib/bluetooth"
-        "/var/lib/NetworkManager"
-        "/var/lib/iwd"
-        # "/var/lib/tailscale"
       ];
 
       files = [
-        # 自动生成的机器 ID
+        # 机器唯一 ID，在 initrd 阶段提前挂载
         {
           file = "/etc/machine-id";
           inInitrd = true;
         }
+
+        # SSH 主机密钥
         # https://nix-community.github.io/preservation/impermanence-migration.html#handling-of-existing-state
         {
           file = "/etc/ssh/ssh_host_rsa_key";
@@ -72,6 +50,9 @@
           how = "symlink";
           configureParent = true;
         }
+
+        # logrotate 轮转记录，避免每次开机全量重转日志
+        "/var/lib/logrotate.status"
       ];
 
       # 用户目录持久化
