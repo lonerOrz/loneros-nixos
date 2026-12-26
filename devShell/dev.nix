@@ -3,7 +3,7 @@ pkgs.mkShell {
   buildInputs =
     # --- Node.js/JS ---
     (with pkgs; [
-      nodejs_22
+      nodejs
       yarn
       pnpm
       eslint_d
@@ -11,10 +11,10 @@ pkgs.mkShell {
     ++
       # --- Python ---
       (with pkgs; [
-        python312
+        python3
         pyright
       ])
-    ++ (with pkgs.python312Packages; [
+    ++ (with pkgs.python3Packages; [
       uv
       requests
       pyquery
@@ -33,7 +33,7 @@ pkgs.mkShell {
     ++
       # --- Lua ---
       (with pkgs; [
-        lua5_4_compat
+        lua
         luarocks
       ])
     ++

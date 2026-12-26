@@ -139,6 +139,7 @@
       lib = nixpkgs.lib;
       hosts = import ./hosts.nix;
 
+      localOverlays = (import ./overlays inputs).nixpkgs.overlays;
       inputs = fip.patchLib.patchInputs {
         inherit unpatchedInputs;
         patchSpec = ./patchSpec.nix;
@@ -161,6 +162,11 @@
           ...
         }:
         let
+          pkgsWithOverlays = import inputs.nixpkgs {
+            inherit system;
+            overlays = localOverlays;
+          };
+
           pre-commit-check = inputs.git-hooks.lib.${system}.run {
             src = ./.;
             hooks = {
@@ -173,6 +179,7 @@
           };
         in
         {
+          _module.args.pkgs = pkgsWithOverlays;
           _module.args.mylib = import ./lib { inherit lib pkgs; };
 
           devShells = import ./devShell/default.nix {
@@ -219,7 +226,7 @@
             };
             modules = [
               ./hosts/${host}/config.nix
-              (import ./overlays inputs)
+              { nixpkgs.overlays = localOverlays; }
               ./secrets
               {
                 nixpkgs.overlays = [

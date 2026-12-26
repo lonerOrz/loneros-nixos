@@ -16,7 +16,20 @@ let
   };
 in
 {
-  conan = prev.conan.override {
-    python3Packages = pythonForConan.pkgs;
-  };
+  conan =
+    (prev.conan.override {
+      python3Packages = pythonForConan.pkgs;
+    }).overrideAttrs
+      (old: {
+        version = "2.36.0";
+        src = prev.fetchFromGitHub {
+          owner = "conan-io";
+          repo = "conan";
+          tag = "2.36.0";
+          hash = "sha256-mPtsq4kemEbno7+rk426Jm5uhS1HICB9Q6uGWbc8swg=";
+        };
+        propagatedBuildInputs =
+          builtins.filter (p: p.pname or null != "python-dateutil") (old.propagatedBuildInputs or [ ])
+          ++ [ pythonForConan.pkgs.truststore ];
+      });
 }

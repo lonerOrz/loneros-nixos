@@ -10,6 +10,8 @@ inputs: {
         "mpv.nix"
         "lib.nix"
         "niri"
+        "nixd"
+        "conan.nix"
       ];
 
       temporary = [

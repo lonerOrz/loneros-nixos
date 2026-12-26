@@ -1,0 +1,40 @@
+--- a/tools/nixd.cpp
++++ b/tools/nixd.cpp
+@@ -7,6 +7,7 @@
+ #include "nixd/Controller/Controller.h"
+ 
+ #include <llvm/ADT/ArrayRef.h>
++#include <llvm/Config/llvm-config.h>
+ #include <llvm/Support/CommandLine.h>
+ 
+ using namespace lspserver;
+@@ -59,6 +60,9 @@
+ 
+   HideUnrelatedOptions(NixdCatogories);
+   ParseCommandLineOptions(argc, argv, "nixd language server", nullptr,
++#if LLVM_VERSION_MAJOR >= 22
++                          nullptr,
++#endif
+                           "NIXD_FLAGS");
+ 
+   if (LitTest) {
+--- a/tools/nixd-attrset-eval.cpp
++++ b/tools/nixd-attrset-eval.cpp
+@@ -3,6 +3,7 @@
+ #include "nixd/CommandLine/Options.h"
+ #include "nixd/Eval/AttrSetProvider.h"
+ 
++#include <llvm/Config/llvm-config.h>
+ #include <llvm/Support/CommandLine.h>
+ #include <lspserver/Connection.h>
+ #include <nixt/InitEval.h>
+@@ -60,6 +61,9 @@
+ 
+   HideUnrelatedOptions(Catogories);
+   ParseCommandLineOptions(Argc, Argv, "nixd nixpkgs evaluator", nullptr,
++#if LLVM_VERSION_MAJOR >= 22
++                          nullptr,
++#endif
+                           "NIXD_NIXPKGS_EVAL_FLAGS");
+ 
+   if (LitTest) {
