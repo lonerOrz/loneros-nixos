@@ -2,21 +2,17 @@ inputs: {
   nixpkgs.overlays =
     let
       permanent = [
+        "lib.nix"
+
         "code-cursor-wrapper.nix"
         "vscodium-wrapper.nix"
         "spotify-wrapper.nix"
         "obsidian-wrapper.nix"
         "sparkle-wrapper.nix"
-        "mpv.nix"
-        "lib.nix"
-        "niri"
-        "nixd"
-        "conan.nix"
       ];
 
       temporary = [
-        "ruby.nix"
-        "bun.nix"
+        "nixd"
       ];
 
       overlayImport = files: map (f: import (./. + "/${f}")) files;

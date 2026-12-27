@@ -1,13 +1,12 @@
 {
   pkgs,
-  host,
   variables,
   ...
 }:
 let
   inherit (variables) lto native;
 
-  niri = pkgs.niri-git.override {
+  niri = pkgs.nur.repos.lonerOrz.niri-git.override {
     withDbus = true;
     withSystemd = true;
     withScreencastSupport = true;

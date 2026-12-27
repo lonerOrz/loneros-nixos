@@ -13,6 +13,8 @@ in
       "clash"
       "fabric"
       "hmcl"
+      "hyprland"
+      "kdeconnect"
       "neomutt"
       "nvf"
       "radicle"

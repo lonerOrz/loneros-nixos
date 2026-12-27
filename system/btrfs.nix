@@ -33,7 +33,8 @@
       dataUsageThreshold = 0.75;
       metadataUsageThreshold = 0.80;
       dusage = 60;
-      metadataUsage = 80;
+      metadataUsage = 60; # 60，让 metadata balance 真正有 chunk 可整理
+      minFreePercent = 0.05;
     };
   }
   // lib.optionalAttrs (options ? preservation) {

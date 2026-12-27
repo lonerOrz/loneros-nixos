@@ -18,6 +18,8 @@ let
         #!/usr/bin/env bash
         set -euo pipefail
 
+        export LC_ALL=C
+
         FS="${fs}"
         echo "==== Btrfs auto balance check for $FS ===="
 
@@ -27,10 +29,18 @@ let
           exit 0
         fi
 
-        # 空间保护：剩余 <10GB 不做 balance
+        # 健康检查：设备有 I/O / corruption / generation 错误时不 balance，先修文件系统
+        if ! btrfs device stats "$FS" | awk '$2 != 0 {exit 1}'; then
+          echo "btrfs device has errors, skipping balance"
+          btrfs device stats "$FS" || true
+          exit 0
+        fi
+
+        # 空间保护：剩余空间 < total * minFreePercent 时不做 balance
+        total=$(df --output=size -B1 "$FS" | tail -1)
         avail=$(df --output=avail -B1 "$FS" | tail -1)
-        if [ "$avail" -lt $((10 * 1024 * 1024 * 1024)) ]; then
-          echo "Low free space (<10GB), skip balance"
+        if awk "BEGIN {exit !($avail < $total * ${toString cfg.minFreePercent})}"; then
+          echo "Low free space ($avail / $total), skip balance"
           exit 0
         fi
 
@@ -101,6 +111,8 @@ let
           serviceConfig = {
             Type = "oneshot";
             ExecStart = script;
+            # balance 中断是安全的（原子回滚），关机时最多等 5 分钟避免卡住
+            TimeoutStopSec = "5min";
           };
         };
 
@@ -156,8 +168,14 @@ in
 
     metadataUsage = lib.mkOption {
       type = lib.types.int;
-      default = 80;
+      default = 60;
       description = "btrfs balance -musage value for metadata chunks";
+    };
+
+    minFreePercent = lib.mkOption {
+      type = lib.types.float;
+      default = 0.05;
+      description = "Skip balance if available space is below this fraction of total";
     };
   };
 

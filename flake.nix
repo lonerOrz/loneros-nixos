@@ -81,10 +81,6 @@
     };
 
     # browsers
-    firefox = {
-      url = "github:nix-community/flake-firefox-nightly";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -107,10 +103,6 @@
       url = "github:ezKEa/aagl-gtk-on-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    strata = {
-      url = "github:lgse/strata";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -126,7 +118,6 @@
   outputs =
     unpatchedInputs@{
       self,
-      nixpkgs,
       fip,
       flake-parts,
       ...
@@ -136,7 +127,7 @@
         "x86_64-linux"
         "aarch64-linux"
       ];
-      lib = nixpkgs.lib;
+      lib = inputs.nixpkgs.lib;
       hosts = import ./hosts.nix;
 
       localOverlays = (import ./overlays inputs).nixpkgs.overlays;
@@ -199,12 +190,12 @@
             // {
               iso =
                 let
-                  iso-nixos = nixpkgs.lib.nixosSystem {
+                  iso-nixos = inputs.nixpkgs.lib.nixosSystem {
                     inherit system;
                     specialArgs = { inherit inputs; };
                     modules = [
                       ./iso/config.nix
-                      "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+                      "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
                     ];
                   };
                 in
@@ -215,7 +206,7 @@
       flake = {
         nixosConfigurations = builtins.mapAttrs (
           host: cfg:
-          nixpkgs.lib.nixosSystem {
+          inputs.nixpkgs.lib.nixosSystem {
             system = cfg.system;
             specialArgs = {
               inherit inputs host;

@@ -29,11 +29,12 @@ let
         fi
 
         # interrupted / aborted / cancelled → resume
+        # 注意：btrfs scrub resume 不接受 --limit，续跑沿用原速率
         if echo "$status" | grep -Eq "(aborted|interrupted|cancelled)"; then
           echo "resuming scrub for ${fs}..."
           exec ${pkgs.util-linux}/bin/ionice -c3 \
                ${pkgs.coreutils}/bin/nice -n 19 \
-               ${pkgs.btrfs-progs}/bin/btrfs scrub resume -B ${limitArg} "${fs}"
+               ${pkgs.btrfs-progs}/bin/btrfs scrub resume -B "${fs}"
         fi
 
         # otherwise → start fresh
@@ -46,7 +47,7 @@ let
       stopScript = pkgs.writeShellScript "btrfs-scrub-maybe-cancel" ''
         if ! ${pkgs.btrfs-progs}/bin/btrfs scrub status "${fs}" | grep -q finished; then
           echo "cancelling unfinished scrub for ${fs}"
-          ${pkgs.btrfs-progs}/bin/btrfs scrub cancel "${fs}"
+          ${pkgs.btrfs-progs}/bin/btrfs scrub cancel "${fs}" || true
         fi
       '';
     in
@@ -66,6 +67,8 @@ let
             "sleep.target"
           ];
 
+          unitConfig.RequiresMountsFor = "%f";
+
           path = with pkgs; [
             btrfs-progs
             gnugrep
@@ -79,10 +82,11 @@ let
             ExecStart = script;
             ExecStop = stopScript;
 
+            StateDirectory = "btrfs";
+            TimeoutStopSec = "5min";
+
             Nice = 19;
             IOSchedulingClass = "idle";
-
-            TimeoutSec = "infinity";
           };
         };
 

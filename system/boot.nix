@@ -170,10 +170,17 @@ in
   services.scx-loader = {
     enable = true;
     schedsPackages = [ pkgs.scx.full ];
+
     config = {
-      default_sched = "scx_lavd";
-      default_mode = "Gaming";
-      scheds.scx_lavd.gaming_mode = [ "--performance" ];
+      default_sched = "scx_lavd"; # 偏重延迟感知，保桌面/游戏响应
+      default_mode = "Auto"; # 按负载自动切换模式
+
+      scheds.scx_lavd.auto_mode = [
+        "--autopilot" # 自动平衡性能与功耗
+        "--no-core-compaction" # 强制全核参与，避免编译过渡期的核心争抢
+        "--preempt-shift"
+        "4" # 略偏激进，保护桌面交互响应
+      ];
     };
   };
 }

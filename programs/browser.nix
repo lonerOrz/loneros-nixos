@@ -6,10 +6,12 @@
 {
   environment.systemPackages = with pkgs; [
     # firefox
-    # firefox_nightly # done https://github.com/NixOS/nixpkgs/pull/466490
-    inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin
+    firefox_nightly # chaotic-nyx firefox
 
     # zen
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.twilight # default beta twilight
+
+    # vim style browser
+    qutebrowser
   ];
 }

@@ -99,8 +99,6 @@ in
       tuckr # dotfile 管理
       wtype # Wayland 模拟键入
       net-tools # 经典网络工具
-      gum # Shell 脚本交互组件
-      terminaltexteffects # 终端文本特效
       xeyes # X11 窗口测试
       chameleos
       sonar
@@ -110,7 +108,6 @@ in
       nvtop # GPU 监控
       cava # 音频可视化
       yazi # 文件管理器
-      evil-helix_git # Helix + Vim 键位
       rsclock # 终端时钟
       asciinema # 终端录制
       asciinema-agg # cast 转 gif
@@ -120,15 +117,8 @@ in
       # GUI
       kitty # 终端模拟器
       ghostty # 终端模拟器
-      rofi # 应用启动器
-      dmenu # 极简菜单启动器
-      waybar # 状态栏
-      swaynotificationcenter # 通知中心
-      wlogout # 注销菜单
       yad # Shell 图形对话框
-      loupe # 图片查看器
       xarchiver # 归档管理器
-      inputs.strata.packages.${system}.strata # file manage
       zed-editor # 代码编辑器
       vscodium-wrapper # VS Code 开源版
       obsidian-wrapper # 笔记工具
@@ -149,14 +139,12 @@ in
     ]
     ++ (with pkgs.nur.repos.lonerOrz; [
       # NUR packages
-      go-musicfox
-      nsearch-tv
-      wayclick
+      wayclick # keyboard audio
       helium
       duolingo-desktop
-      piliplus
-      magpie
-      rhine-music-database # Music
+      magpie # ai gateway
+      lyren # music
+      kitab # reader
     ]);
 
   programs = {

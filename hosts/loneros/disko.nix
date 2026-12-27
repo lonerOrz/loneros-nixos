@@ -97,6 +97,11 @@
                   "@swap" = {
                     mountpoint = "/swap";
                     swap.swapfile.size = "16G";
+                    mountOptions = [
+                      "noatime"
+                      "compress=no"
+                      "nofail"
+                    ];
                   };
                 };
               };

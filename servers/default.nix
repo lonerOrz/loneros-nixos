@@ -17,6 +17,7 @@ in
       "mpd"
       "sunshine"
       "vicinae"
+      "rex"
     ];
   };
 }
