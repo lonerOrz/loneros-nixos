@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import re
 
-EXCLUDED_INPUTS = {"determinate"}
+EXCLUDED_INPUTS = set()
 
 
 def main():
@@ -22,12 +22,13 @@ def main():
     to_update = [name for name in all_inputs if name not in EXCLUDED_INPUTS]
 
     if not to_update:
-        print(f"⚠️ No inputs to update after excluding: {', '.join(EXCLUDED_INPUTS)}")
+        print("⚠️ No inputs to update")
         sys.exit(0)
 
-    print(
-        f"🔄 Updating {len(to_update)} inputs (excluding: {', '.join(EXCLUDED_INPUTS)})"
+    excluded_msg = (
+        f" (excluding: {', '.join(EXCLUDED_INPUTS)})" if EXCLUDED_INPUTS else ""
     )
+    print(f"🔄 Updating {len(to_update)} inputs{excluded_msg}")
 
     # 运行 nix flake update 并捕获输出
     try:

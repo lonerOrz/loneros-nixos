@@ -1,22 +1,51 @@
 {
   pkgs,
-  config,
   inputs,
   username,
   ...
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
+
+  # 统一选择 Nix 实现："iets" | "nix" | "lix"
+  nixImpl = "iets";
+
+  nixImplementations = {
+    iets = {
+      imports = [ inputs.iets.nixosModules.default ];
+
+      config = {
+        iets.classic = {
+          enable = true;
+          nix = pkgs.lix;
+        };
+      };
+    };
+
+    nix = {
+      config = {
+        nix.package = pkgs.nixVersions.latest;
+      };
+    };
+
+    lix = {
+      config = {
+        nix.package = pkgs.lix;
+      };
+    };
+  };
+
+  selected = nixImplementations.${nixImpl};
 in
 {
+  imports = (selected.imports or [ ]) ++ [ selected.config ];
+
   nixpkgs = {
     config.allowUnfree = true;
     config.allowBroken = true;
   };
   # Cachix, Optimization settings and garbage collection automation
   nix = {
-    # package = inputs.determinate.packages.${system}.default;
-    package = pkgs.lix;
     nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     channel.enable = false;
     extraOptions = ''

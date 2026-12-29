@@ -7,12 +7,11 @@
     # core infrastructure
     flake-parts.url = "github:hercules-ci/flake-parts";
     fip.url = "github:lonerOrz/fip";
-
-    # https://github.com/DeterminateSystems/nix-src/releases
-    determinate = {
-      url = "https://flakehub.com/f/DeterminateSystems/nix-src/3.14.0";
+    iets = {
+      url = "github:numtide/iets";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     nur = {
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
