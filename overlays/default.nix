@@ -12,7 +12,6 @@ inputs: {
       ];
 
       temporary = [
-        "nixd"
       ];
 
       overlayImport = files: map (f: import (./. + "/${f}")) files;
