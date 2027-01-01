@@ -16,7 +16,7 @@ in
     mkPrPatches "NixOS/nixpkgs" [
       {
         pr = 607940;
-        hash = "sha256-J99G62wLi4UtZ45r/+kPWvyfM65LeQ/3vfOuw4DdTcw=";
+        hash = "sha256-YNKf30IXxA4OKTu+m3NA4KxGLs5VVgOxUAmKl3cIjcU=";
       }
     ]
 
